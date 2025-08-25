@@ -11,8 +11,9 @@ export default class Cell {
     height: number,
     gridEle: HTMLDivElement
   ) {
-    this.brightness = Color.getMaxBrightness();
-    // this.brightness = Color.getMinBrightness();
+    // using max brightness gets laggy
+    // this.brightness = Color.getMaxBrightness();
+    this.brightness = Color.getMinBrightness();
     this.ele = document.createElement<"div">("div");
     gridEle.appendChild(this.ele);
     this.ele.style.position = "fixed";
@@ -20,7 +21,6 @@ export default class Cell {
     this.ele.style.left = `${xPos * 100}vw`;
     this.ele.style.width = `calc(${width * 100}vw + 1px)`;
     this.ele.style.height = `calc(${height * 100}vh + 1px)`;
-    this.ele.style.backgroundColor = Color.getHex(this.brightness);
   }
   private getNextBrightness(dimProb: number = 0.5): number {
     const shouldDim: boolean = Math.random() < dimProb;
