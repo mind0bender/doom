@@ -11,7 +11,8 @@ export default class Cell {
     height: number,
     gridEle: HTMLDivElement
   ) {
-    this.brightness = Color.getMinBrightness();
+    this.brightness = Color.getMaxBrightness();
+    // this.brightness = Color.getMinBrightness();
     this.ele = document.createElement<"div">("div");
     gridEle.appendChild(this.ele);
     this.ele.style.position = "fixed";
@@ -25,8 +26,18 @@ export default class Cell {
     const shouldDim: boolean = Math.random() < dimProb;
     return this.brightness - (shouldDim ? 1 : 0);
   }
-  public setNextBrightnessFrom(prevCell: Cell, dimProb: number = 0.5): void {
-    this.setBrightness(prevCell.getNextBrightness(dimProb));
+  public setNextBrightnessFrom(prevCells: Cell[], dimProb: number = 0.5): void {
+    prevCells.push(this); // use itself for calculating the pickedCell randomly, allowing for some persistent fire and eliminating flaming lines
+    const pickedCellIdx: number = Math.floor(Math.random() * prevCells.length);
+    const pickedCell: Cell = prevCells[pickedCellIdx];
+    if (!pickedCell) {
+      console.table({
+        prevCells,
+        pickedCellIdx,
+        pickedCell,
+      });
+    }
+    this.setBrightness(pickedCell.getNextBrightness(dimProb));
   }
   public setBrightness(brightness: number): void {
     this.brightness = brightness;
