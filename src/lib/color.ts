@@ -1,7 +1,11 @@
 export default class Color {
   private static MAX: number = 4;
+  private static MIN: number = 0;
   static getMaxBrightness(): number {
     return this.MAX;
+  }
+  static getMinBrightness(): number {
+    return this.MIN;
   }
   static getHex(brightness: number): string {
     switch (brightness) {

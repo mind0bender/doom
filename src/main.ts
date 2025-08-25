@@ -5,8 +5,9 @@ import "./style.css";
 setup();
 
 function animate(): void {
+  //   setInterval(draw, 30);
   draw();
   requestAnimationFrame(animate);
 }
 
-requestAnimationFrame(animate);
+animate();

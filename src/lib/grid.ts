@@ -1,4 +1,5 @@
 import Cell from "./cell";
+import Color from "./color";
 
 export default class Grid {
   private mat: Cell[][] = [];
@@ -29,5 +30,20 @@ export default class Grid {
         cell.display();
       });
     });
+  }
+  rise(dimProb: number = 0.5): void {
+    for (let j: number = 0; j < this.mat.length; j++) {
+      const row: Cell[] = this.mat[j];
+      for (let i: number = 0; i < row.length; i++) {
+        const cell: Cell = row[i];
+        if (j === this.mat.length - 1) {
+          cell.setBrightness(Color.getMaxBrightness());
+          cell.setNextBrightnessFrom(cell);
+        } else {
+          const cellAtBottom: Cell = this.mat[j + 1][i];
+          cell.setNextBrightnessFrom(cellAtBottom, dimProb);
+        }
+      }
+    }
   }
 }
