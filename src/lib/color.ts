@@ -20,7 +20,24 @@ export default class Color {
       case 4:
         return "#e6f0fe";
       default:
-        return "#000";
+        // lets me use cells brighter than max
+        return "#fff";
+    }
+  }
+  static getDensityChar(brightness: number): string {
+    switch (brightness) {
+      case 0:
+        return "%";
+      case 1:
+        return "#";
+      case 2:
+        return "*";
+      case 3:
+        return "+";
+      case 4:
+        return " ";
+      default:
+        return "@";
     }
   }
 }
